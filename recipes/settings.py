@@ -55,6 +55,8 @@ LOG_LEVEL = os.getenv("LOG_LEVEL", "WARNING")
 SOCIAL_DEFAULT_ACCESS = bool(int(os.getenv('SOCIAL_DEFAULT_ACCESS', False)))
 SOCIAL_DEFAULT_GROUP = os.getenv('SOCIAL_DEFAULT_GROUP', 'guest')
 
+SOCIAL_DISCORD_ALLOWED_SERVERS = extract_comma_list('SOCIAL_DISCORD_ALLOWED_SERVERS', None)
+
 HIDE_LOGIN_FORM = bool(int(os.getenv('HIDE_LOGIN_FORM', False)))
 
 SPACE_DEFAULT_MAX_RECIPES = int(os.getenv('SPACE_DEFAULT_MAX_RECIPES', 0))
@@ -335,6 +337,7 @@ AUTHENTICATION_BACKENDS += [
 SITE_ID = int(os.getenv('ALLAUTH_SITE_ID', 1))
 
 ACCOUNT_ADAPTER = 'cookbook.helper.AllAuthCustomAdapter'
+SOCIALACCOUNT_ADAPTER = 'cookbook.helper.DiscordSocialCustomAdapter'
 
 if REMOTE_USER_AUTH:
     MIDDLEWARE.insert(8, 'recipes.middleware.CustomRemoteUser')
